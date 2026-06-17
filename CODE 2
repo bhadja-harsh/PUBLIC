@@ -1,15 +1,24 @@
-n = int(input("Enter the number of tuples: "))
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Error: Please enter a valid integer.")
+
+
+n = get_int("Enter the number of tuples: ")
+if n <= 0:
+    raise ValueError(f"Number of tuples must be positive, got {n}")
 
 tuple_list = []
 
 for i in range(n):
     elements = input(f"Enter the elements for tuple {i+1} (separated by space): ").split()
-    
+
     if not elements:
-        tuple_list.append(())
-    else:
-        tuple_list.append(tuple(elements))
+        print(f"Warning: Tuple {i+1} is empty and will be excluded from results.")
+        continue
 
-tuple_list = [tup for tup in tuple_list if tup]
+    tuple_list.append(tuple(elements))
 
-print("List after removing empty tuples:", tuple_list)
+print("List of tuples (empty tuples excluded):", tuple_list)

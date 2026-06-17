@@ -1,9 +1,26 @@
-n = int(input("Enter the number of elements in the tuple: "))
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Error: Please enter a valid integer.")
+
+
+n = get_int("Enter the number of elements in the tuple: ")
+if n <= 0:
+    raise ValueError(f"Number of elements must be positive, got {n}")
+
 elements = input(f"Enter {n} elements separated by space: ").split()
+if len(elements) != n:
+    raise ValueError(f"Expected {n} elements but got {len(elements)}.")
 
 my_tuple = tuple(elements)
 
-index = int(input("Enter the index of the element you want to modify: "))
+index = get_int("Enter the index of the element you want to modify: ")
+if index < 0 or index >= len(my_tuple):
+    raise IndexError(
+        f"Index {index} is out of range for tuple of length {len(my_tuple)}."
+    )
 
 new_value = input(f"Enter the new value for element at index {index}: ")
 

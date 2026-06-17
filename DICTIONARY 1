@@ -1,19 +1,35 @@
-# Function to create dictionary from user input
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Error: Please enter a valid integer.")
+
+
 def create_dict(n):
     d = {}
     for i in range(n):
         key = input("Enter key: ")
-        value = int(input("Enter value: "))
+        if not key.strip():
+            raise ValueError("Key cannot be empty.")
+        value = get_int("Enter value: ")
         d[key] = value
     return d
 
-n1 = int(input("How many elements in Dictionary 1? "))
+
+n1 = get_int("How many elements in Dictionary 1? ")
+if n1 < 0:
+    raise ValueError(f"Count must be non-negative, got {n1}")
 dict1 = create_dict(n1)
 
-n2 = int(input("How many elements in Dictionary 2? "))
+n2 = get_int("How many elements in Dictionary 2? ")
+if n2 < 0:
+    raise ValueError(f"Count must be non-negative, got {n2}")
 dict2 = create_dict(n2)
 
-n3 = int(input("How many elements in Dictionary 3? "))
+n3 = get_int("How many elements in Dictionary 3? ")
+if n3 < 0:
+    raise ValueError(f"Count must be non-negative, got {n3}")
 dict3 = create_dict(n3)
 
 # Concatenate dictionaries
