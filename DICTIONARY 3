@@ -1,17 +1,33 @@
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Error: Please enter a valid integer.")
+
+
 employees = {}
 
-num_dept = int(input("Enter number of departments: "))
+num_dept = get_int("Enter number of departments: ")
+if num_dept <= 0:
+    raise ValueError(f"Number of departments must be positive, got {num_dept}")
 
 for i in range(num_dept):
-    dept_no = int(input("Enter Department number: "))
-    num_emp = int(input("Enter number of employees in this department: "))
-    
+    dept_no = get_int("Enter Department number: ")
+    num_emp = get_int("Enter number of employees in this department: ")
+    if num_emp <= 0:
+        raise ValueError(
+            f"Number of employees must be positive, got {num_emp}"
+        )
+
     emp_list = []
     for j in range(num_emp):
-        roll = int(input("Enter employee roll number: "))
-        salary = int(input("Enter salary: "))
+        roll = get_int("Enter employee roll number: ")
+        salary = get_int("Enter salary: ")
+        if salary < 0:
+            raise ValueError(f"Salary cannot be negative, got {salary}")
         emp_list.append((roll, salary))
-    
+
     employees[dept_no] = emp_list
 
 for dept, emp_list in employees.items():

@@ -1,4 +1,7 @@
 string = input("Enter a string: ")
+if not string:
+    raise ValueError("Input string cannot be empty.")
+
 freq = {}
 
 for ch in string:

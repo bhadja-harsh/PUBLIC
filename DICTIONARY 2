@@ -1,9 +1,21 @@
-n = int(input("How many elements in dictionary? "))
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Error: Please enter a valid integer.")
+
+
+n = get_int("How many elements in dictionary? ")
+if n < 0:
+    raise ValueError(f"Count must be non-negative, got {n}")
 
 my_dict = {}
 
 for i in range(n):
     key = input("Enter key: ")
+    if not key.strip():
+        raise ValueError("Key cannot be empty.")
     value = input("Enter value: ")
     my_dict[key] = value
 

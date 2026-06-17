@@ -1,11 +1,25 @@
-n = int(input("Enter the number of students: "))
+def get_int(prompt):
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Error: Please enter a valid integer.")
+
+
+n = get_int("Enter the number of students: ")
+if n <= 0:
+    raise ValueError(f"Number of students must be positive, got {n}")
 
 students = []
 
 for i in range(n):
-    roll_no = int(input(f"Enter roll number of student {i+1}: "))
+    roll_no = get_int(f"Enter roll number of student {i+1}: ")
     name = input(f"Enter name of student {i+1}: ")
-    age = int(input(f"Enter age of student {i+1}: "))
+    if not name.strip():
+        raise ValueError(f"Name for student {i+1} cannot be empty.")
+    age = get_int(f"Enter age of student {i+1}: ")
+    if age <= 0:
+        raise ValueError(f"Age must be positive, got {age}")
     students.append((roll_no, name, age))
 
 roll_no, names, ages = zip(*students)
