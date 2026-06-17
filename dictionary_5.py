@@ -1,20 +1,19 @@
-# Create dictionary for grocery items and their prices
-prices = {}
-n = int(input("Enter number of grocery items: "))
+from shared_utils import get_int, get_float
 
+n = get_int("Enter number of grocery items: ")
+
+prices = {}
 for i in range(n):
     item = input(f"\nEnter name of item {i+1}: ")
-    price = float(input(f"Enter price of {item}: "))
+    price = get_float(f"Enter price of {item}: ")
     prices[item] = price
 
-# Create dictionary for grocery items and quantity purchased
 quantities = {}
 for i in range(n):
     item = input(f"\nEnter name of item {i+1} for quantity: ")
-    qty = int(input(f"Enter quantity of {item}: "))
+    qty = get_int(f"Enter quantity of {item}: ")
     quantities[item] = qty
 
-# Calculate total bill
 total = 0
 for item in quantities:
     if item in prices:
